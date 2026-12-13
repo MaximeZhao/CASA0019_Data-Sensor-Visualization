@@ -1,50 +1,56 @@
-# Local credentials and configuration
+
+# ==========================================
+# AFTER DARK | CASA0019
+# ==========================================
+
+# Wi-Fi and MQTT credentials
 secrets.h
 arduino_secrets.h
+credentials.h
+wifi_secrets.h
+mqtt_secrets.h
+secrets.json
+credentials.json
+config.local.js
+config.local.json
 .env
 .env.*
 !.env.example
-*.pem
-*.key
+
+# Keep example configuration files
+!secrets.example.h
+!arduino_secrets.example.h
+
+# Arduino build files
+*.hex
+*.elf
+*.bin
+build/
+.pio/
 
 # Python
 __pycache__/
-*.py[cod]
-.pytest_cache/
+*.pyc
 .venv/
 venv/
 
-# Arduino and local builds
-build/
-*.elf
-*.hex
-*.bin
-*.map
-
-# Babylon.js / Node.js
+# Babylon.js / Web development
 node_modules/
 dist/
 .vite/
-*.tsbuildinfo
 
-# Editors and operating systems
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Large raw datasets and local archives
+# Large raw datasets
 bat_all_merged.csv
 qeop_batstore_*.csv
 *.zip
-*.7z
-*.rar
 
-# Temporary files
+# Local IDE settings
+.vscode/
+.idea/
+
+# Temporary and system files
 *.log
 *.tmp
-~$*
-
-# Processed CSV files are intentionally NOT ignored.
-# Publish only if data redistribution is authorised.
+.DS_Store
+Thumbs.db
+desktop.ini
