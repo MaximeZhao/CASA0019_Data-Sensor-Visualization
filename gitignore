@@ -1,0 +1,50 @@
+# Local credentials and configuration
+secrets.h
+arduino_secrets.h
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Arduino and local builds
+build/
+*.elf
+*.hex
+*.bin
+*.map
+
+# Babylon.js / Node.js
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large raw datasets and local archives
+bat_all_merged.csv
+qeop_batstore_*.csv
+*.zip
+*.7z
+*.rar
+
+# Temporary files
+*.log
+*.tmp
+~$*
+
+# Processed CSV files are intentionally NOT ignored.
+# Publish only if data redistribution is authorised.
