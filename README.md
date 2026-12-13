@@ -2,6 +2,7 @@
 ### The Hidden Ecology of Queen Elizabeth Olympic Park
 
 **CASA0019 · MSc Connected Environments · University College London**
+
 *Group Members: Yifei Gong, Jiahan Xie, Jialing Zhao, Zeyu Cheng*
 
 What happens in the park after people leave? AFTER DARK explores the acoustic activity of bats through historical monitoring data, a physical model of Queen Elizabeth Olympic Park (QEOP), and a digital replica. Rather than asking visitors to interpret a dense table of numbers, we use light and a mechanical gauge to make changes in ecological activity visible and tangible.
