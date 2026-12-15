@@ -1,0 +1,152 @@
+[
+  {
+    "imagePath": "targets/node1_luminance.jpg",
+    "metadata": null,
+    "name": "node1",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node2_luminance.jpg",
+    "metadata": null,
+    "name": "node2",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node3_luminance.jpg",
+    "metadata": null,
+    "name": "node3",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node4_luminance.jpg",
+    "metadata": null,
+    "name": "node4",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node5_luminance.jpg",
+    "metadata": null,
+    "name": "node5",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node6_luminance.jpg",
+    "metadata": null,
+    "name": "node6",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node7_luminance.jpg",
+    "metadata": null,
+    "name": "node7",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node8_luminance.jpg",
+    "metadata": null,
+    "name": "node8",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node9_luminance.jpg",
+    "metadata": null,
+    "name": "node9",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  },
+  {
+    "imagePath": "targets/node10_luminance.jpg",
+    "metadata": null,
+    "name": "node10",
+    "type": "PLANAR",
+    "properties": {
+      "left": 0,
+      "top": 0,
+      "width": 1200,
+      "height": 1600,
+      "isRotated": false,
+      "originalWidth": 1200,
+      "originalHeight": 1600
+    }
+  }
+]
