@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/node7_luminance.jpg",
+  "metadata": null,
+  "name": "node7",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 0,
+    "width": 1200,
+    "height": 1600,
+    "isRotated": false,
+    "originalWidth": 1200,
+    "originalHeight": 1600
+  },
+  "resources": {
+    "originalImage": "node7_original.jpg",
+    "croppedImage": "node7_cropped.jpg",
+    "thumbnailImage": "node7_thumbnail.jpg",
+    "luminanceImage": "node7_luminance.jpg"
+  },
+  "created": 1797286185390,
+  "updated": 1797286185390
+}

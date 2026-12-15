@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/node2_luminance.jpg",
+  "metadata": null,
+  "name": "node2",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 0,
+    "width": 1200,
+    "height": 1600,
+    "isRotated": false,
+    "originalWidth": 1200,
+    "originalHeight": 1600
+  },
+  "resources": {
+    "originalImage": "node2_original.jpg",
+    "croppedImage": "node2_cropped.jpg",
+    "thumbnailImage": "node2_thumbnail.jpg",
+    "luminanceImage": "node2_luminance.jpg"
+  },
+  "created": 1797286169362,
+  "updated": 1797286169362
+}
