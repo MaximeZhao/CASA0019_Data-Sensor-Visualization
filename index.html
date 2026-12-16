@@ -261,6 +261,13 @@ div.ex{margin-top:24px}
 .product{height:300px}
 .build figure{margin-top:12px}
 .build .list{margin:12px 0}
+.assemblyVideo{align-items:center;margin:24px 0;padding-top:24px;border-top:1px solid var(--line)}
+.assemblyVideo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101820;border-radius:10px}
+.assemblyVideo figcaption{padding:0}
+.assemblyVideo h3{margin-top:0;color:var(--ink)}
+.assemblyVideo p{font-size:16px;color:var(--ink)}
+.assemblyVideo .small{display:block;margin-bottom:12px}
+@media(min-width:861px){.split.assemblyVideo{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
 .list>div{padding:12px 0}
 .note{margin-top:14px;background:none;padding:3px 12px}
 #replay{background:none;--blue:#93d8f8}
@@ -510,6 +517,18 @@ dialog::backdrop{backdrop-filter:none}
     <figure><button class="zoom product" data-zoom><img id="buildImg" alt=""><i data-icon="zoom"></i></button><figcaption id="buildCaption"></figcaption></figure>
    </div>
 </div>
+  <figure id="assembly-video" class="split assemblyVideo">
+   <figcaption>
+    <h3 id="assembly-title">How the device fits together</h3>
+    <span class="small">Blender animation · 13 seconds · No audio</span>
+    <p id="assembly-description">The gauge lifts out first. The park model and its frame then separate from the enclosure, revealing the layers beneath. On the right, the dial, gears and servo come apart.</p>
+    <a href="blender/physicproject.png" target="_blank" rel="noopener">View the exploded diagram ↗</a>
+   </figcaption>
+   <video controls playsinline preload="none" width="1920" height="1080" poster="blender/physicproject.png" aria-labelledby="assembly-title" aria-describedby="assembly-description">
+    <source src="blender/Olympic-Park-Viewport-v5.mp4" type="video/mp4">
+    <a href="blender/Olympic-Park-Viewport-v5.mp4">Watch the assembly animation (MP4)</a>
+   </video>
+  </figure>
   <div class="note"><b>Prototype status</b> &nbsp; We are testing the electronics and network link. The next view simulates the device using the same hourly data.</div>
  
 <div class="ex" id="interaction"><h2>Two Ways to Explore</h2><p class="small">Browser preview · Device disconnected</p>

@@ -6,7 +6,12 @@ name: Deploy Webpage-V2 to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["index.html", "Webpage-V2/**", ".github/workflows/deploy-webpage-v2.yml"]
+    paths:
+      - "index.html"
+      - "blender/physicproject.png"
+      - "blender/Olympic-Park-Viewport-v5.mp4"
+      - "Webpage-V2/**"
+      - ".github/workflows/deploy-webpage-v2.yml"
   workflow_dispatch:
 
 permissions:
@@ -44,7 +49,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Include the DataDeviceTemplate project page
-        run: install -Dm644 ../index.html dist/DataDeviceTemplate/index.html
+        run: |
+          install -Dm644 ../index.html dist/DataDeviceTemplate/index.html
+          install -Dm644 -t dist/DataDeviceTemplate/blender ../blender/physicproject.png ../blender/Olympic-Park-Viewport-v5.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: Webpage-V2/dist

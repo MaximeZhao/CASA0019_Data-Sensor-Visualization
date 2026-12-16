@@ -9,17 +9,17 @@ What happens in the park after people leave? AFTER DARK explores the acoustic ac
 
 > Project status: in development. This repository brings together the processed dataset, physical-device firmware, MQTT data services and the planned digital replica. Hardware and end-to-end integration are still being tested.
 
-<!-- Add a photograph of the completed model here:
-![AFTER DARK physical model](images/physical-model.jpg)
--->
+## How the device fits together
+
+[![Exploded view of the Olympic Park model, enclosure, dial, gears and servo](blender/physicproject.png)](https://maximezhao.github.io/CASA0019_Data-Sensor-Visualization/DataDeviceTemplate/#assembly-video)
+
+**[Watch the 13-second Blender animation](https://maximezhao.github.io/CASA0019_Data-Sensor-Visualization/DataDeviceTemplate/#assembly-video)** · [Open MP4 directly](https://maximezhao.github.io/CASA0019_Data-Sensor-Visualization/DataDeviceTemplate/blender/Olympic-Park-Viewport-v5.mp4) · [Full-size diagram](blender/physicproject.png)
 
 ## The experience
 
 The physical model uses ten illuminated nodes to represent the spatial distribution of recorded bat activity. Each LED represents the total number of acoustic detections across all species at one node during a selected UTC hour. A rotary knob and push button let visitors select a date, hour and node. The LCD provides numerical detail, while a mechanical gauge translates activity into a relative index from 0 to 100.
 
 The V4.1 firmware is designed to begin with a two-second LED self-test, followed by a loop of 60 sampled historical hours in chronological order from 2018 to 2023. Pressing the button enters manual exploration. The planned digital replica complements this physical overview with species-level breakdowns, historical trends and interactive spatial visualisation.
-
-<!-- Add interaction photographs or a short demo GIF here. -->
 
 ## Dataset
 
