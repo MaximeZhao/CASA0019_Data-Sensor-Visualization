@@ -883,3 +883,6 @@ body {
     padding: 6px 12px; border-radius: 999px;
 }
 #btn-home:hover { background: rgba(255, 255, 255, .22); }
+
+/* the playback card is for the home page only: hidden while a sensor's details are open */
+body:has(#info-panel.open) #pb-card { display: none !important; }

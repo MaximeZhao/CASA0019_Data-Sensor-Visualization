@@ -287,7 +287,7 @@ function startAR({ scene, content, byId, lights, listen, openPanel, setFix }) {
     $("status").textContent = "Camera";
     $("hint").textContent = scanHint;
     show("btn-map", true);
-    show("pb-card", true);
+    show("pb-card", false);                 // the playback card is only on the home page
     // turn the model the right way up on the printed card (config.js AR.AR_SPIN_DEG)
     scene.getTransformNodeByName("cardSpin").rotation.z += (AR.AR_SPIN_DEG * Math.PI) / 180;
     lights.startAuto();                     // the bats keep playing on the card too
