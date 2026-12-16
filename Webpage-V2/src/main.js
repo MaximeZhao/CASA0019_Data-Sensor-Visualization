@@ -12,10 +12,11 @@ import "./style.css";
 import { Quaternion, Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { PointerEventTypes } from "@babylonjs/core/Events/pointerEvents";
 
-import { MODEL_URL, SENSORS_URL, SUMMARY_URL, TARGETS_URL, AR } from "./config.js";
+import { MODEL_URL, TARGETS_URL, AR } from "./config.js";
 import { createMapScene, createARScene } from "./utils/createScene.js";
 import { createContent } from "./utils/createContent.js";
-import { loadBatSummary, COLOURS } from "./utils/batSummary.js";
+import { batSummaryFrom, COLOURS } from "./utils/batSummary.js";
+import { loadDataFromMqtt } from "./utils/mqttData.js";
 import { initPanel, showPanel, hidePanel } from "./utils/dataPanel.js";
 import { playBats } from "./utils/batSound.js";
 import { loadImageTargets } from "./utils/imageTargets.js";
@@ -24,7 +25,7 @@ import { createModelViewer } from "./utils/modelViewer.js";
 import { setupGps } from "./utils/gpsTracker.js";
 import { GeoLocationService } from "./utils/geolocation.js";
 import { distanceM } from "./utils/geofenceManager.js";
-import { loadPlayback, createPlayer, gaugePosition, hourLevel } from "./utils/playback.js";
+import { createPlayer, gaugePosition, hourLevel } from "./utils/playback.js";
 import { initPlaybackPanel, showFrame, showMode, showLink } from "./utils/playbackPanel.js";
 import { connectDevice } from "./utils/deviceSync.js";
 
@@ -53,12 +54,9 @@ function pickSensor(scene, content) {
 }
 
 async function start() {
-    // load the data files at the same time
-    const [sensors, bats, playback] = await Promise.all([
-        fetch(SENSORS_URL).then((r) => r.json()),
-        loadBatSummary(SUMMARY_URL),
-        loadPlayback(),
-    ]);
+    // all data comes from MQTT (retained messages, read only)
+    const { sensors, summary, playback } = await loadDataFromMqtt((text) => { $("hint").textContent = text; });
+    const bats = batSummaryFrom(summary);
     // names without the brackets: "Node 6 (marker 7)" -> "Node 6"
     for (const f of sensors.features) f.properties.name = f.properties.name.replace(/\s*\(.*?\)/g, "").trim();
     const byId = Object.fromEntries(sensors.features.map((f) => [f.properties.id, f]));
@@ -341,6 +339,7 @@ function startAR({ scene, content, byId, lights, listen, openPanel, setFix }) {
 function showError(e) {
     console.error(e);
     $("status").textContent = `Error: ${e.message}`;
+    $("hint").textContent = e.message;            // e.g. no data from MQTT
 }
 
 // ---------------------------------------------------------------------

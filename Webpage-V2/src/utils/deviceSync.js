@@ -5,22 +5,19 @@
 // OUR EXTENSION: subscribe (read only) to the AFTER DARK device's state topic and
 // tell the page when the device is online, what it shows, and when it has gone quiet.
 // No password is kept in this front-end code, and nothing is ever published.
-import { DEVICE } from "../config.js";
-
-// mqtt.js (the same library as workshop 02), loaded from a CDN only when needed
-const MQTT_URL = "https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.esm.js";
+import { DEVICE, MQTT_LIB as MQTT_URL } from "../config.js";
 
 /**
  * @param {Object} h  { onState(state), onStatus(text, online:boolean), onLost() }
  */
 export async function connectDevice({ onState, onStatus, onLost }) {
-    if (!DEVICE.ENABLED) { onStatus("MQTT off · local data", false); return null; }
+    if (!DEVICE.ENABLED) { onStatus("MQTT off · own playback", false); return null; }
     onStatus("MQTT connecting…", false);
     let mqtt;
     try {
         mqtt = (await import(/* @vite-ignore */ MQTT_URL)).default;
     } catch (e) {
-        onStatus("MQTT library not loaded · local data", false);
+        onStatus("MQTT library not loaded · own playback", false);
         return null;
     }
     const wss = location.protocol === "https:";
@@ -30,13 +27,13 @@ export async function connectDevice({ onState, onStatus, onLost }) {
     let lastAt = 0, lastMode = null, online = false;
     client.on("connect", () => {
         onStatus("MQTT connected · waiting for the device", false);
-        client.subscribe(DEVICE.TOPIC, { qos: 0 }, (err) => err && onStatus(`MQTT subscribe failed (local data)`, false));
+        client.subscribe(DEVICE.TOPIC, { qos: 0 }, (err) => err && onStatus(`MQTT subscribe failed · own playback`, false));
     });
     client.on("close", () => {
         if (online) { online = false; onLost(); }
-        onStatus("MQTT not connected · local data", false);
+        onStatus("MQTT not connected · own playback", false);
     });
-    client.on("error", () => onStatus("MQTT error (local data)", false));
+    client.on("error", () => onStatus("MQTT error · own playback", false));
     client.on("message", (topic, payload) => {
         let state;
         try { state = JSON.parse(payload.toString()); } catch { return; }
@@ -58,7 +55,7 @@ export async function connectDevice({ onState, onStatus, onLost }) {
         const limit = lastMode === "auto" ? DEVICE.AUTO_SILENCE_MS : DEVICE.MENU_SILENCE_MS;
         if (Date.now() - lastAt > limit) {
             online = false;
-            onStatus("Device quiet · local data", false);
+            onStatus("Device quiet · own playback", false);
             onLost();
         }
     }, 1000);

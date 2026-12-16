@@ -7,11 +7,17 @@ export const MODEL_URL = "./models/park_stl.glb";
 // how bright the model's colours are: 1 = as in the file, smaller = darker (e.g. 0.6)
 export const MODEL_BRIGHTNESS = 0.6;
 
-// Sensor positions and info
-export const SENSORS_URL = "./data/sensors.geojson";
-
-// Bat data per node (summary of the QEOP Echo Box bat_hourly data)
-export const SUMMARY_URL = "./data/bat_summary.json";
+// All data (sensors, bat summary, 60 playback frames, months) is read from MQTT:
+// retained messages under BASE on the course broker (read only, no login).
+export const DATA = {
+    BROKER: "mqtt.cetools.org",
+    WSS_PORT: 8081,             // https pages (workshop 02: open WebSocket port)
+    WS_PORT: 8080,              // http pages
+    BASE: "student/CASA0019/afterdark/yifei/web/v1",
+    TIMEOUT_MS: 20000,
+};
+// mqtt.js, the browser MQTT library of workshop 02
+export const MQTT_LIB = "https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.esm.js";
 
 // Image targets made with the 8th Wall image-target CLI (workshop 03, step 8).
 // Each target's "name" (node1 ... node10) must match a sensor id.
@@ -55,9 +61,9 @@ export const SOUND = {
 export const GPS = { ENTER: 20, EXIT: 25, MAX_ACCURACY: 30 };
 
 // Historical auto playback, the same as the AFTER DARK physical device (V1.1):
-// 60 hourly frames (public/data/playback.json, from the Arduino highlight_playback.h),
+// 60 hourly frames (from MQTT, made from the Arduino highlight_playback.h),
 // 2.5 s per frame, LEDs fade over 400 ms, endless loop.
-export const PLAYBACK = { URL: "./data/playback.json", FRAME_MS: 2500, FADE_MS: 400 };
+export const PLAYBACK = { FRAME_MS: 2500, FADE_MS: 400 };
 
 // Live sync with the physical device (read only). The device publishes its state on
 // TOPIC over TCP 1884; the browser reads the same broker over WebSockets (workshop 02).

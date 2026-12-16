@@ -1,7 +1,7 @@
 // OUR EXTENSION: everything about the bats that the website needs.
 // The 32,807-row bat_hourly.csv was summarised into one small
-// file, public/data/bat_summary.json, with the typical pattern of each node.
-// This file loads it and adds what the panel and the sound need.
+// summary with the typical pattern of each node (read from MQTT).
+// This file adds what the panel and the sound need.
 
 // Colour of each node: pin, beam, panel accent and printed card.
 export const COLOURS = {
@@ -25,11 +25,8 @@ export const SPECIES = {
     "Plecotus austriacus": { name: "Grey long-eared bat", hz: 30000 },
 };
 
-/** Load bat_summary.json; get(id) returns one node's summary */
-export async function loadBatSummary(url) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`Could not load ${url} (${res.status})`);
-    const data = await res.json();
+/** The bat summary (from MQTT); get(id) returns one node's summary */
+export function batSummaryFrom(data) {
     return {
         source: data.source,
         maxPerHour: data.max_per_hour,

@@ -1,5 +1,5 @@
 // OUR EXTENSION: the historical auto playback of the AFTER DARK physical device,
-// in the browser. Same 60 hourly frames (public/data/playback.json, built from
+// in the browser. Same 60 hourly frames (read from MQTT, built from
 // the Arduino's highlight_playback.h), same order, 2.5 s per frame, endless loop.
 //
 // Two sources can drive the lights, never both at once:
@@ -9,11 +9,6 @@
 // "paused" = the user is exploring one sensor; "Return to Auto Playback" resumes.
 import { PLAYBACK } from "../config.js";
 
-export async function loadPlayback(url = PLAYBACK.URL) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`Playback data not found: ${url}`);
-    return res.json();
-}
 
 /**
  * @param {Object} data       playback.json
