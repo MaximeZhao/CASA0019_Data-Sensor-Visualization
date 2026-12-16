@@ -39,10 +39,12 @@ Open the https address it shows (on a phone: the Network address, same Wi-Fi).
 
 ## Publish on GitHub Pages
 
-This folder lives in the group repository. The workflow
-`.github/workflows/deploy-webpage-v2.yml` (at the repository root) builds this
-folder and publishes it whenever something in `Webpage-V2/` is pushed to `main`.
-One-time setting: repository → **Settings → Pages → Source: GitHub Actions**.
+1. Create a new GitHub repository and upload everything in this folder
+   (GitHub Desktop: *Add existing repository* → *Publish*). `node_modules` and `dist` are not uploaded.
+2. Repository → **Settings → Pages → Source: GitHub Actions**.
+3. Every push to `main` builds and publishes the site
+   (`.github/workflows/deploy.yml`). The address is shown under Settings → Pages,
+   e.g. `https://<user>.github.io/<repo>/`.
 
 ## Project structure
 
@@ -51,13 +53,27 @@ index.html              page layout
 src/main.js             map mode and AR mode
 src/config.js           settings (model, colours, GPS radius, MQTT topic, playback speed)
 src/style.css           styles
-src/utils/              modules (bat markers, playback, MQTT, GPS, AR, sound, panels)
+src/utils/              modules (bat markers, playback, MQTT data + device sync, GPS, AR, sound, panels)
 public/models/          park_stl.glb – the 3D-printed park model
-public/data/            sensors.geojson, bat_summary.json, playback.json
 public/targets/         AR image targets of the ten cards
 public/cards/           the ten printable sensor cards + cards.pdf
 public/img/             logo, app icons, night-sky background
 ```
+
+## Data (from MQTT)
+
+The website has no local data files. When it opens it subscribes (read only,
+no login, wss port 8081) to retained messages on `mqtt.cetools.org`:
+
+| Topic | Content |
+|---|---|
+| `student/CASA0019/afterdark/yifei/web/v1/sensors` | the 10 sensors (GeoJSON) |
+| `student/CASA0019/afterdark/yifei/web/v1/summary` | per-node totals, charts, species |
+| `student/CASA0019/afterdark/yifei/web/v1/playback/frames` | the 60 historical hourly frames |
+| `student/CASA0019/afterdark/yifei/web/v1/playback/months` | monthly counts for the Year / Month query |
+
+The live device state is read from `student/CASA0019/afterdark/jiahan/monthly/v1/state`.
+The group's verified hourly archive (`.../jiahan/archive/v1`) is not changed.
 
 ## Notes
 
