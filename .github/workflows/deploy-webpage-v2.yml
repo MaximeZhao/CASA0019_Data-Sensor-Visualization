@@ -1,12 +1,12 @@
-# Builds the After Dark digital twin (folder Webpage-V2) and publishes it on
-# GitHub Pages every time something in Webpage-V2 is pushed to main.
+# Publish the digital twin at the site root and the standalone project
+# page from index.html at /DataDeviceTemplate/.
 # Once: repo -> Settings -> Pages -> Source: "GitHub Actions".
 name: Deploy Webpage-V2 to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ["Webpage-V2/**", ".github/workflows/deploy-webpage-v2.yml"]
+    paths: ["index.html", "Webpage-V2/**", ".github/workflows/deploy-webpage-v2.yml"]
   workflow_dispatch:
 
 permissions:
@@ -43,6 +43,8 @@ jobs:
           cache-dependency-path: Webpage-V2/package-lock.json
       - run: npm ci
       - run: npm run build
+      - name: Include the DataDeviceTemplate project page
+        run: install -Dm644 ../index.html dist/DataDeviceTemplate/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: Webpage-V2/dist
