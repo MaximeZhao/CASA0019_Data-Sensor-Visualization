@@ -25,7 +25,17 @@ jobs:
       run:
         working-directory: Webpage-V2
     steps:
-      - uses: actions/checkout@v4
+      # Checkout with plain git: this repository uses SHA-256 commit IDs
+      # (64 characters), which actions/checkout@v4 cannot fetch.
+      - name: Checkout
+        working-directory: .
+        run: |
+          fmt=sha1; [ ${#GITHUB_SHA} -eq 64 ] && fmt=sha256
+          git init -q --object-format=$fmt .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
       - uses: actions/setup-node@v4
         with:
           node-version: 22
