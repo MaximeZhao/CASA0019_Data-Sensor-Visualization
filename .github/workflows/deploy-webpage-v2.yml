@@ -1,0 +1,48 @@
+# Builds the After Dark digital twin (folder Webpage-V2) and publishes it on
+# GitHub Pages every time something in Webpage-V2 is pushed to main.
+# Once: repo -> Settings -> Pages -> Source: "GitHub Actions".
+name: Deploy Webpage-V2 to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["Webpage-V2/**", ".github/workflows/deploy-webpage-v2.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Webpage-V2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Webpage-V2/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: Webpage-V2/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

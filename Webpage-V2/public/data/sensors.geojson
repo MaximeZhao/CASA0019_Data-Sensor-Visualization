@@ -1,0 +1,195 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.017537,
+          51.536726
+        ]
+      },
+      "properties": {
+        "id": "node1",
+        "node_id": 1,
+        "name": "Node 1 (marker 3)",
+        "map_marker": "3",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.013073,
+          51.537289
+        ]
+      },
+      "properties": {
+        "id": "node2",
+        "node_id": 2,
+        "name": "Node 2 (marker 4b)",
+        "map_marker": "4b",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.009823,
+          51.537836
+        ]
+      },
+      "properties": {
+        "id": "node3",
+        "node_id": 3,
+        "name": "Node 3 (marker 6)",
+        "map_marker": "6",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.011035,
+          51.539799
+        ]
+      },
+      "properties": {
+        "id": "node4",
+        "node_id": 4,
+        "name": "Node 4 (marker 2)",
+        "map_marker": "2",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.013409,
+          51.539123
+        ]
+      },
+      "properties": {
+        "id": "node5",
+        "node_id": 5,
+        "name": "Node 5 (marker 1)",
+        "map_marker": "1",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.014338,
+          51.541344
+        ]
+      },
+      "properties": {
+        "id": "node6",
+        "node_id": 6,
+        "name": "Node 6 (marker 7)",
+        "map_marker": "7",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.01813,
+          51.545977
+        ]
+      },
+      "properties": {
+        "id": "node7",
+        "node_id": 7,
+        "name": "Node 7 (marker 10)",
+        "map_marker": "10",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.015318,
+          51.546621
+        ]
+      },
+      "properties": {
+        "id": "node8",
+        "node_id": 8,
+        "name": "Node 8 (marker 15)",
+        "map_marker": "15",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.015782,
+          51.548632
+        ]
+      },
+      "properties": {
+        "id": "node9",
+        "node_id": 9,
+        "name": "Node 9 (marker 13)",
+        "map_marker": "13",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.01924,
+          51.548664
+        ]
+      },
+      "properties": {
+        "id": "node10",
+        "node_id": 10,
+        "name": "Node 10 (marker 11)",
+        "map_marker": "11",
+        "habitat": "",
+        "device": "Echo Box",
+        "coord_status": "approx_from_map"
+      }
+    }
+  ]
+}

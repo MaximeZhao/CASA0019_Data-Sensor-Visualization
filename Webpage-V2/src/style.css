@@ -1,0 +1,885 @@
+/* ---------- page layout ---------- */
+:root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    /* iPhone notch */
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --accent: #8b5cf6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #0c0a1a;
+    color: #fff;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* the 3D canvas fills the whole screen; touch-action: none lets Babylon get the fingers */
+#renderCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    outline: none;
+}
+
+/* frosted-glass boxes floating over the 3D view */
+.glass {
+    background: rgba(16, 13, 28, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+#top-bar {
+    position: absolute;
+    z-index: 10;
+    top: calc(10px + var(--safe-top));
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-weight: 650;
+    background: rgba(16, 13, 28, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+#status {
+    font-size: .72rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#hint {
+    position: absolute;
+    z-index: 10;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(66px + var(--safe-top));
+    padding: 8px 14px;
+    font-size: .85rem;
+    white-space: nowrap;
+}
+
+/* short message that appears for a few seconds (step 7) */
+#toast {
+    position: absolute;
+    z-index: 30;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(108px + var(--safe-top));
+    padding: 10px 14px;
+    font-size: .85rem;
+    font-weight: 600;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+    border-color: var(--accent);
+}
+
+/* ---------- data drawer (workshop 02 style) ---------- */
+#info-panel {
+    position: absolute;
+    z-index: 20;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    padding: 14px 16px calc(14px + var(--safe-bottom));
+    background: linear-gradient(180deg, rgba(26, 21, 44, .94), rgba(14, 11, 26, .97));
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-top: 3px solid var(--accent);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, .45);
+    transform: translateY(110%);
+    transition: transform .35s ease;
+    /* hidden below the screen */
+}
+
+#info-panel.open {
+    transform: translateY(0);
+}
+
+/* slides up */
+/* OUR EXTENSION: swiped down, only the handle and the sensor name stay visible
+   (--peek is set by dataPanel.js) */
+#info-panel.open.collapsed {
+    transform: translateY(calc(100% - var(--peek, 84px)));
+}
+
+#info-panel.dragging {
+    transition: none;
+}
+
+#panel-handle {
+    width: 100%;
+    height: 22px;
+    margin: -10px 0 0;
+    cursor: grab;
+    touch-action: none;
+    position: relative;
+}
+
+#panel-handle::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 42px;
+    height: 5px;
+    margin-left: -21px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .35);
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    touch-action: none;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+#info-panel h2 {
+    margin: 2px 0 2px;
+    font-size: 1.1rem;
+}
+
+#sensor-meta {
+    font-size: .78rem;
+}
+
+#panel-close {
+    font: inherit;
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 10px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/* workshop 02: the green dot flashes when new data is shown */
+#status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: inline-block;
+}
+
+#status-dot.flash {
+    animation: pulse .5s ease;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .8);
+    }
+
+    100% {
+        box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+    }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.stat {
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+}
+
+.stat span {
+    display: block;
+    font-size: .68rem;
+    color: rgba(255, 255, 255, .55);
+}
+
+.stat strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 1.15rem;
+}
+
+.stat small {
+    display: block;
+    font-size: .6rem;
+    color: rgba(255, 255, 255, .55);
+}
+
+.chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.chart-label {
+    font-size: .68rem;
+    color: rgba(255, 255, 255, .55);
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.tabs button {
+    font: inherit;
+    font-size: .68rem;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 8px;
+    padding: 3px 8px;
+}
+
+.tabs button.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #140f22;
+    font-weight: 700;
+}
+
+#hourly-chart {
+    width: 100%;
+    height: 96px;
+}
+
+.data-note {
+    margin-top: 6px;
+    font-size: .62rem;
+}
+
+.panel-foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    margin-top: 6px;
+    font-size: .75rem;
+}
+
+.panel-foot span {
+    display: block;
+    font-size: .68rem;
+}
+
+#btn-listen {
+    font: inherit;
+    font-weight: 700;
+    font-size: .85rem;
+    color: #140f22;
+    cursor: pointer;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+/* wide screens (laptop): the drawer becomes a card on the right */
+@media (min-width: 760px) {
+    #info-panel {
+        left: auto;
+        right: 12px;
+        bottom: 12px;
+        width: 360px;
+        border-radius: 18px;
+    }
+}
+
+/* ---------- step 8: camera button (home page) and 3D map button (camera view) ---------- */
+#btn-camera {
+    position: absolute;
+    z-index: 25;
+    right: 12px;
+    top: calc(104px + var(--safe-top));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #8b5cf6, #4f7cff);
+    box-shadow: 0 8px 28px rgba(79, 124, 255, .45), 0 0 0 1px rgba(255, 255, 255, .18) inset;
+}
+
+#btn-camera span {
+    font-size: 1.05rem;
+}
+
+#btn-map {
+    font: inherit;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+/* ---------- step 9: Hold / Scan next / Reset (right side, under the top bar) ---------- */
+#hold-tools {
+    position: absolute;
+    z-index: 15;
+    right: 12px;
+    top: calc(104px + var(--safe-top));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#hold-tools button,
+#btn-hold {
+    font: inherit;
+    font-size: .66rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(20, 16, 34, .82);
+    border: 1px solid rgba(255, 255, 255, .18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#hold-tools button span,
+#btn-hold span {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+#btn-scan {
+    background: var(--accent) !important;
+    border-color: transparent !important;
+}
+
+#btn-hold {
+    position: absolute;
+    z-index: 15;
+    right: 12px;
+    top: calc(104px + var(--safe-top));
+}
+
+/* ---------- step 10: night sky behind the 3D map ---------- */
+#backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    /* your night-sky photo (public/img/night-sky.jpg), filling the screen */
+    background: #0b0d2a url("../public/img/night-sky.jpg") center / cover no-repeat;
+}
+
+#renderCanvas {
+    z-index: 1;
+}
+
+/* the 3D view sits on top of the sky */
+/* logo in the top bar (a thin white halo so its black outline shows on the dark bar) */
+.brand img {
+    height: 28px;
+    width: auto;
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
+
+/* ---------- GPS card (home page, top left under the top bar) ---------- */
+/* SIZE OF THE GPS CARD: change these two numbers (1 = original size, 0.7 = 70 %) */
+:root {
+    --gps-scale: 0.85;
+}
+
+/* computer */
+@media (max-width: 759px) {
+    :root {
+        --gps-scale: 0.5;
+    }
+}
+
+/* phone */
+#gps-card {
+    transform: scale(var(--gps-scale));
+    transform-origin: top left;
+    position: absolute;
+    z-index: 15;
+    left: 12px;
+    top: calc(104px + var(--safe-top));
+    width: min(260px, calc(100vw - 172px));
+    /* room for the camera button */
+    font-family: Georgia, "Noto Serif", "Times New Roman", serif;
+    color: #fff;
+    background: rgba(18, 16, 24, .82);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.gps-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .04);
+}
+
+.gps-head span {
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+#btn-gps {
+    font: inherit;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #bfdbfe;
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(59, 130, 246, .3);
+}
+
+#gps-card.on #btn-gps {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+}
+
+.gps-rows {
+    display: none;
+    padding: 8px 14px 4px;
+}
+
+#gps-card.on .gps-rows {
+    display: grid;
+    gap: 4px;
+}
+
+.gps-rows div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.gps-rows span {
+    color: rgba(255, 255, 255, .6);
+    font-size: .85rem;
+}
+
+.gps-rows b {
+    font-weight: 700;
+    font-size: .9rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#gps-note {
+    padding: 6px 14px 10px;
+    font-size: .72rem;
+    color: rgba(255, 255, 255, .55);
+}
+
+#gps-sim {
+    margin: 0 14px 10px;
+    width: calc(100% - 28px);
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+/* phones: keep it small while a sensor's panel is fully open (swipe the panel down to see it again) */
+@media (max-width: 759px) {
+    body:has(#info-panel.open:not(.collapsed)) #gps-card .gps-rows {
+        display: none;
+    }
+}
+
+/* ---------- panel: distance and monthly query ---------- */
+#sensor-distance {
+    margin-top: 4px;
+    font-size: .78rem;
+    font-weight: 700;
+    color: #7dd3fc;
+}
+
+.query {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: .75rem;
+}
+
+.query select {
+    font: inherit;
+    font-size: 16px;
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
+    padding: 3px 6px;
+}
+
+.query select option {
+    color: #000;
+}
+
+#q-result {
+    font-weight: 700;
+}
+
+/* ---------- historical playback card (bottom left; phones: across the bottom) ---------- */
+#pb-card {
+    position: absolute;
+    z-index: 18;
+    left: 12px;
+    bottom: calc(12px + var(--safe-bottom));
+    width: min(340px, calc(100vw - 24px));
+    padding: 12px 14px;
+    background: rgba(10, 12, 28, .84);
+    border: 1px solid rgba(125, 160, 255, .25);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: .78rem;
+}
+
+.pb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.pb-title {
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: #9db8ff;
+}
+
+.pb-status {
+    color: rgba(255, 255, 255, .6);
+    font-size: .7rem;
+}
+
+#pb-card[data-mode="synced"] .pb-status,
+#pb-card[data-mode="deviceMonth"] .pb-status {
+    color: #4ade80;
+}
+
+#pb-toggle {
+    font: inherit;
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 8px;
+    width: 30px;
+    height: 26px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+#pb-card.open #pb-toggle {
+    transform: rotate(180deg);
+}
+
+.pb-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.pb-date {
+    font-size: .95rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.pb-sub {
+    color: rgba(255, 255, 255, .6);
+    font-variant-numeric: tabular-nums;
+}
+
+.pb-count {
+    text-align: right;
+}
+
+.pb-count span {
+    display: block;
+    font-size: .62rem;
+    color: rgba(255, 255, 255, .6);
+}
+
+.pb-count b {
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.pb-progress {
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .1);
+    overflow: hidden;
+}
+
+.pb-progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #3d7bff;
+    transition: width .4s;
+}
+
+.pb-more {
+    display: none;
+    grid-template-columns: 118px 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+#pb-card.open .pb-more {
+    display: grid;
+}
+
+.pb-gauge svg {
+    width: 118px;
+    display: block;
+}
+
+.g-arc {
+    fill: none;
+    stroke: rgba(255, 255, 255, .25);
+    stroke-width: 3;
+}
+
+.g-ticks line {
+    stroke: rgba(255, 255, 255, .55);
+    stroke-width: 1.2;
+}
+
+.g-ticks text {
+    fill: rgba(255, 255, 255, .7);
+    font-size: 6.5px;
+    text-anchor: middle;
+}
+
+#pb-needle {
+    transition: transform 1.2s ease;
+}
+
+#pb-needle line {
+    stroke: #7aa2ff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+
+.g-hub {
+    fill: #7aa2ff;
+}
+
+.pb-nodes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 10px;
+}
+
+.pb-node {
+    display: grid;
+    grid-template-columns: 14px 1fr 38px;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pb-node span {
+    color: rgba(255, 255, 255, .6);
+    text-align: right;
+}
+
+.pb-node i {
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .08);
+    overflow: hidden;
+}
+
+.pb-node b {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #3d7bff;
+    box-shadow: 0 0 6px #3d7bff;
+    transition: width .4s;
+}
+
+.pb-node em {
+    font-style: normal;
+    text-align: right;
+}
+
+.pb-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+#pb-mqtt {
+    font-size: .66rem;
+    color: rgba(255, 255, 255, .5);
+}
+
+#pb-mqtt::before {
+    content: "●";
+    margin-right: 4px;
+    color: rgba(255, 255, 255, .35);
+}
+
+#pb-mqtt.online::before {
+    color: #4ade80;
+}
+
+#btn-auto {
+    font: inherit;
+    font-weight: 700;
+    font-size: .75rem;
+    color: #0b1024;
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: #7aa2ff;
+    white-space: nowrap;
+}
+
+/* phones: the card sits above the data drawer when that is open */
+@media (max-width: 759px) {
+    #pb-card {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        bottom: calc(8px + var(--safe-bottom));
+    }
+
+    body:has(#info-panel.open:not(.collapsed)) #pb-card {
+        display: none;
+    }
+
+    body:has(#info-panel.open.collapsed) #pb-card {
+        bottom: calc(100px + var(--safe-bottom));
+    }
+}
+
+@media (min-width: 760px) {
+    #info-panel {
+        bottom: 12px;
+    }
+}
+
+/* Home button in the top bar (same look as the 3D map button) */
+#btn-home {
+    font: inherit; font-size: .75rem; font-weight: 700; color: #fff; cursor: pointer; white-space: nowrap;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2);
+    padding: 6px 12px; border-radius: 999px;
+}
+#btn-home:hover { background: rgba(255, 255, 255, .22); }

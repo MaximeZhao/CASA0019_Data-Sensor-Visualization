@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1c1342" />
+    <!-- app icon in the browser tab and on the iPhone home screen (step 10) -->
+    <link rel="icon" type="image/png" href="./img/icon/icon-192.png" />
+    <link rel="apple-touch-icon" href="./img/icon/icon-192.png" />
+    <!-- PWA (workshop 01): makes the site installable - install icon in the address bar -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>After Dark</title>
+</head>
+<body>
+    <!-- night sky behind the 3D map (step 10); in the camera view the camera image covers it -->
+    <div id="backdrop"></div>
+
+    <!-- Babylon.js draws the 3D scene into this canvas (workshop 03) -->
+    <canvas id="renderCanvas"></canvas>
+
+    <header id="top-bar">
+        <span class="brand"><img src="./img/logo.png" alt="">After Dark</span>
+        <div class="top-right">
+            <span id="status">Loading…</span>
+            <!-- home page: back to the start (looping historical playback) -->
+            <button id="btn-home" class="hidden" title="Back to the start">&#8634; Home</button>
+            <!-- camera view: back to the 3D map -->
+            <button id="btn-map" class="hidden">🗺 3D map</button>
+        </div>
+    </header>
+    <div id="hint" class="glass">Loading…</div>
+    <div id="toast" class="glass hidden"></div>
+
+    <!-- home page: live GPS (workshop 08) -->
+    <div id="gps-card" class="hidden">
+        <div class="gps-head">
+            <span>GPS Data</span>
+            <button id="btn-gps">Start</button>
+        </div>
+        <div class="gps-rows">
+            <div><span>Latitude</span><b id="gps-lat">–</b></div>
+            <div><span>Longitude</span><b id="gps-lon">–</b></div>
+            <div><span>Altitude</span><b id="gps-alt">–</b></div>
+            <div><span>Nearest</span><b id="gps-near">–</b></div>
+            <div><span>Distance</span><b id="gps-dist">–</b></div>
+            <div><span>Updated</span><b id="gps-time">–</b></div>
+        </div>
+        <div id="gps-note">Tap Start and walk to a sensor</div>
+        <select id="gps-sim" class="hidden" aria-label="Simulate a GPS position"></select>
+    </div>
+
+    <!-- home page: open the camera to scan the sensor cards -->
+    <button id="btn-camera" class="hidden"><span>📷</span>Use camera</button>
+
+    <!-- camera view (step 9): keep the model / scan the next card -->
+    <button id="btn-hold" class="hidden"><span>📌</span>Hold</button>
+    <div id="hold-tools" class="hidden">
+        <button id="btn-scan"><span>📷</span>Scan next</button>
+        <button id="btn-reset"><span>⟲</span>Reset</button>
+    </div>
+
+    <!-- historical playback, like the physical device (bottom left) -->
+    <section id="pb-card" class="hidden" aria-live="polite">
+        <div class="pb-head">
+            <div>
+                <div id="pb-title" class="pb-title">Historical playback</div>
+                <div id="pb-status" class="pb-status">Independent Historical Playback</div>
+            </div>
+            <button id="pb-toggle" aria-label="Show or hide details">▾</button>
+        </div>
+        <div class="pb-main">
+            <div>
+                <div id="pb-date" class="pb-date">Loading…</div>
+                <div id="pb-sub" class="pb-sub"></div>
+            </div>
+            <div class="pb-count"><span>Recorded Acoustic Detections</span><b id="pb-total">–</b></div>
+        </div>
+        <div class="pb-progress"><i id="pb-progress"></i></div>
+        <div class="pb-more">
+            <div id="pb-gauge" class="pb-gauge"></div>
+            <div id="pb-nodes" class="pb-nodes"></div>
+        </div>
+        <div class="pb-foot">
+            <span id="pb-mqtt">MQTT connecting…</span>
+            <button id="btn-auto" class="hidden">Return to Auto Playback</button>
+        </div>
+    </section>
+
+    <!-- bottom drawer with the chosen sensor's data (workshop 02 style) -->
+    <aside id="info-panel">
+        <!-- drag handle: swipe down to shrink the panel, swipe up (or tap) to open it again -->
+        <div id="panel-handle" aria-label="Show or hide details"></div>
+        <div class="panel-head">
+            <div>
+                <div class="eyebrow"><span id="status-dot"></span>Sensor in view</div>
+                <h2 id="sensor-name">–</h2>
+                <div id="sensor-meta" class="muted"></div>
+                <div id="sensor-distance" class="hidden"></div>
+            </div>
+            <button id="panel-close" aria-label="Close">✕</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat"><span>Total detections</span><strong id="v-total">--</strong><small id="v-nights"></small></div>
+            <div class="stat"><span>Avg per night</span><strong id="v-pernight">--</strong><small>detections</small></div>
+            <div class="stat"><span>Best night</span><strong id="v-best">--</strong><small id="v-best-date"></small></div>
+        </div>
+
+        <div class="chart-head">
+            <div id="chart-label" class="chart-label">Share of detections by hour of the night</div>
+            <div class="tabs">
+                <button data-view="night" class="on">Night</button>
+                <button data-view="year">Year</button>
+            </div>
+        </div>
+        <div id="hourly-chart"></div>
+
+        <!-- monthly query, like the device: sensor -> year -> month -->
+        <div class="query">
+            <span class="muted">Month</span>
+            <select id="q-year" aria-label="Year"></select>
+            <select id="q-month" aria-label="Month"></select>
+            <span id="q-result"></span>
+        </div>
+
+        <div class="panel-foot">
+            <div><span class="muted">Main species</span><strong id="v-species">--</strong><span id="v-species-count" class="muted"></span></div>
+            <button id="btn-listen">🔊 Listen</button>
+        </div>
+        <div class="data-note muted">Counts are detection records, not individual bats.</div>
+    </aside>
+
+    <!-- debugging on a phone (no F12 there): show any error in the top bar -->
+    <script>
+        const showErr = (msg) => { document.getElementById("status").textContent = "Error: " + msg; };
+        window.addEventListener("error", (e) => showErr(e.message + " (" + (e.filename || "").split("/").pop() + ":" + e.lineno + ")"));
+        window.addEventListener("unhandledrejection", (e) => showErr(e.reason?.message || e.reason));
+    </script>
+    <!-- the 8th Wall engine + XRExtras (workshop 03) are added by src/main.js
+         only when the camera view (?ar) is opened, because they are large -->
+    <script type="module" src="./src/main.js"></script>
+    <script>
+        // PWA (workshop 01): register the service worker (public/sw.js)
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("SW", e)));
+        }
+    </script>
+</body>
+</html>
