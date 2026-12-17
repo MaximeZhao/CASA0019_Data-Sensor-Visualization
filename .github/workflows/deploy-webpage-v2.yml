@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "afterdark-assets/**"
       - "blender/physicproject.png"
       - "blender/Olympic-Park-Viewport-v5.mp4"
       - "Webpage-V2/**"
@@ -51,6 +52,7 @@ jobs:
       - name: Include the DataDeviceTemplate project page
         run: |
           install -Dm644 ../index.html dist/DataDeviceTemplate/index.html
+          cp -R ../afterdark-assets dist/DataDeviceTemplate/afterdark-assets
           install -Dm644 -t dist/DataDeviceTemplate/blender ../blender/physicproject.png ../blender/Olympic-Park-Viewport-v5.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
