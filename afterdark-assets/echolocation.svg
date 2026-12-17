@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" role="img" aria-labelledby="description">
+  <title id="description">A bat emits an ultrasonic call and listens for the echo from a moth.</title>
+  <rect width="600" height="338" fill="#f8fbff"/>
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" font-weight="600" font-size="18">
+    <text x="349" y="52" fill="#205da1">Ultrasonic call</text>
+    <text x="349" y="295" fill="#7958ab">Returning echo</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path stroke="#205da1" d="M279 68h140l-8 -6m8 6-8 6"/>
+    <path stroke="#7958ab" d="M419 264H279l8 -6m-8 6 8 6"/>
+  </g>
+  <g fill="none" stroke-width="3.5" stroke-linecap="round">
+    <path stroke="#367dbc" d="M248 148q12 21 0 42M270 140q16 29 0 58M295 130q21 39 0 78M323 119q26 50 0 100M352 109q32 60 0 120M386 99q36 70 0 140M421 92q39 77 0 154"/>
+    <path stroke="#a48aca" stroke-dasharray="7 7" d="M479 151q-11 18 0 36M454 144q-15 25 0 50M429 135q-19 34 0 68M402 126q-25 43 0 86M370 114q-29 55 0 110M336 106q-35 63 0 126M298 95q-37 74 0 148"/>
+  </g>
+  <g stroke="#162f54" stroke-linejoin="round">
+    <path fill="#243d66" d="M181 164Q169 90 52 58Q67 84 57 107Q105 119 89 159Q135 138 148 182L165 193Z"/>
+    <path fill="none" stroke="#6483a6" stroke-width="2" d="M66 70Q150 118 179 169Q139 116 58 107M168 153Q132 125 90 158"/>
+    <path fill="#193258" d="M182 175Q179 136 232 77Q230 110 218 127Q199 144 207 169Z"/>
+    <path fill="#936657" d="M145 175Q180 145 202 162L219 178Q201 215 144 192L122 196Z"/>
+    <path fill="#523d42" d="M201 190Q189 176 201 147L211 161L220 152L221 164L234 174Q227 191 201 190Z"/>
+    <circle cx="219" cy="171" r="2.3" fill="#fff" stroke="none"/>
+    <path fill="#cd9071" stroke="none" d="M225 173L235 175L232 181L223 179Z"/>
+  </g>
+  <g transform="translate(520 169) rotate(16)" fill="#dfaf69" stroke="#735438" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M0 0Q-42 -27 -30 0Q-23 9 -3 5Q-28 16 -14 20Q-8 22 0 10Q11 26 17 17Q20 12 5 5Q37 10 31 -11Q27 -20 0 0"/>
+    <path fill="none" d="M0 0Q-4 -13 -11 -14M0 0Q3 -13 9 -15"/>
+    <ellipse cy="4" rx="2.4" ry="10" fill="#684f3d"/>
+  </g>
+</svg>
